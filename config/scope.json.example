@@ -1,0 +1,51 @@
+{
+  "scope": [
+    {
+      "name": "Production Targets",
+      "domains": [
+        "*.example.com",
+        "api.example.com"
+      ],
+      "description": "Production API and web interfaces",
+      "authorization": {
+        "type": "bug_bounty",
+        "program": "Example Security Program",
+        "valid_until": "2025-12-31"
+      }
+    },
+    {
+      "name": "Test Environments",
+      "domains": [
+        "*.staging.example.com",
+        "test.example.com",
+        "*.testphp.vulnweb.com"
+      ],
+      "description": "Staging and testing environments",
+      "authorization": {
+        "type": "development",
+        "approval": "internal",
+        "valid_until": "2025-12-31"
+      }
+    }
+  ],
+  "exclusions": [
+    {
+      "domains": [
+        "admin.example.com",
+        "*.internal.example.com"
+      ],
+      "reason": "Administrative interface - requires special authorization"
+    }
+  ],
+  "rate_limits": {
+    "requests_per_second": 2,
+    "requests_per_minute": 120,
+    "burst_allowance": 10
+  },
+  "compliance": {
+    "data_handling": "local_only",
+    "logging_verbosity": "standard",
+    "export_encryption": false,
+    "retention_days": 30
+  }
+}
